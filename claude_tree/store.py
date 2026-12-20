@@ -116,6 +116,8 @@ def new_prompt_count(transcript: Path) -> int:
     sess, cache, _, _, stale = _plan(transcript)
     if not stale:
         return 0
+    if not sess.turns:
+        return 0  # 프롬프트가 하나도 없는 세션
     done = set(cache.get("turn_uuids") or [])
     return max(1, sum(1 for t in sess.turns if t.kind == "prompt" and t.uuid not in done))
 

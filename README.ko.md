@@ -22,7 +22,7 @@
 ## 필요한 것
 
 - 로그인된 [Claude Code](https://claude.com/claude-code) CLI. Haiku는 `claude -p`로 호출해서 지금 쓰는 Claude 로그인을 그대로 써요. API 키는 필요 없고, 사용량에는 포함돼요.
-- Python 3.9 이상 (표준 라이브러리만 사용)
+- Python 3.10 이상 (표준 라이브러리만 사용)
 - macOS 또는 Linux
 
 ## 설치
@@ -32,7 +32,7 @@ git clone https://github.com/JooseongMo0n/claude-tree.git
 ln -s "$PWD/claude-tree/bin/claude-tree" ~/.local/bin/claude-tree   # PATH에 있는 아무 폴더
 ```
 
-PATH의 `python3`가 3.9보다 오래됐다면 `CLAUDE_TREE_PYTHON`에 다른 파이썬 경로를 지정하세요.
+PATH의 `python3`가 3.10보다 오래됐다면 `CLAUDE_TREE_PYTHON`에 다른 파이썬 경로를 지정하세요.
 
 ## 사용법
 

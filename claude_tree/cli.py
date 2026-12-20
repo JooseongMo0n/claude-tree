@@ -82,6 +82,8 @@ def _pick_session(args) -> Path:
         print(f"{i:2}. {mark} {when}  {title[:50]}")
     try:
         k = int(input("번호: "))
+        if k < 1:
+            raise IndexError(k)  # 0이나 음수가 목록 끝에서 고르지 않게
         return shown[k - 1]
     except (ValueError, IndexError, EOFError, KeyboardInterrupt):
         sys.exit("취소했어요.")
