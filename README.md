@@ -1,5 +1,7 @@
 # claude-tree
 
+[![CI](https://github.com/JooseongMo0n/claude-tree/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JooseongMo0n/claude-tree/actions/workflows/ci.yml)
+
 [한국어](README.ko.md)
 
 See the flow of a long [Claude Code](https://claude.com/claude-code) session at a glance.

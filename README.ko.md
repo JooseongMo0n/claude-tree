@@ -1,5 +1,7 @@
 # claude-tree
 
+[![CI](https://github.com/JooseongMo0n/claude-tree/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JooseongMo0n/claude-tree/actions/workflows/ci.yml)
+
 [English](README.md)
 
 긴 [Claude Code](https://claude.com/claude-code) 세션의 작업 흐름을 한눈에 보여 주는 도구예요.

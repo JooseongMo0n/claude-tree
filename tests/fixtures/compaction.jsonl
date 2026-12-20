@@ -1,0 +1,6 @@
+{"type":"user","uuid":"u1","parentUuid":null,"timestamp":"2026-03-01T09:00:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"Before compaction"}}
+{"type":"assistant","uuid":"a1","parentUuid":"u1","timestamp":"2026-03-01T09:00:10.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Reply one."}]}}
+{"type":"system","uuid":"cb","parentUuid":null,"logicalParentUuid":"a1","subtype":"compact_boundary","timestamp":"2026-03-01T10:00:00.000Z","cwd":"/work/demo","content":"Conversation compacted"}
+{"type":"user","uuid":"cs","parentUuid":"cb","isCompactSummary":true,"timestamp":"2026-03-01T10:00:01.000Z","cwd":"/work/demo","message":{"role":"user","content":"This session is being continued from a previous conversation..."}}
+{"type":"user","uuid":"u2","parentUuid":"cs","timestamp":"2026-03-01T10:05:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"After compaction"}}
+{"type":"assistant","uuid":"a2","parentUuid":"u2","timestamp":"2026-03-01T10:05:10.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Reply two."}]}}

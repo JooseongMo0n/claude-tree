@@ -1,0 +1,9 @@
+{"type":"user","uuid":"u1","parentUuid":null,"timestamp":"2026-04-01T09:00:00.000Z","message":{"role":"user","content":"Only prompt with odd records around it"}}
+{not json at all
+
+{"type":"user","parentUuid":"u1","timestamp":"2026-04-01T09:00:01.000Z","message":{"role":"user","content":"record without uuid is ignored"}}
+{"type":"assistant","uuid":"a1","parentUuid":"u1"}
+{"type":"assistant","uuid":"a2","parentUuid":"a1","message":{"role":"assistant","content":["bare string block",{"type":"tool_use"},{"type":"text"}]}}
+{"type":"user","uuid":"u2","parentUuid":"a2","timestamp":"2026-04-01T09:00:02.000Z","message":{"role":"user"}}
+{"type":"user","uuid":"u3","parentUuid":"u2","timestamp":"2026-04-01T09:00:03.000Z","message":{"role":"user","content":"   "}}
+{"type":"progress","uuid":"p1","parentUuid":"u3"}

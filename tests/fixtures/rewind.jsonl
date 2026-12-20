@@ -1,0 +1,7 @@
+{"type":"user","uuid":"uA","parentUuid":null,"timestamp":"2026-02-01T09:00:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"Plan the feature"}}
+{"type":"assistant","uuid":"aA","parentUuid":"uA","timestamp":"2026-02-01T09:00:10.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Read","input":{"file_path":"/work/demo/app.py"}},{"type":"text","text":"Here is a long plan."}]}}
+{"type":"user","uuid":"uB","parentUuid":null,"timestamp":"2026-02-01T09:10:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"Plan the feature, but simpler"}}
+{"type":"assistant","uuid":"aB","parentUuid":"uB","timestamp":"2026-02-01T09:10:10.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Simple plan."}]}}
+{"type":"user","uuid":"uC","parentUuid":"aB","timestamp":"2026-02-01T09:20:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"implment it"}}
+{"type":"user","uuid":"uD","parentUuid":"aB","timestamp":"2026-02-01T09:21:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"implement it"}}
+{"type":"assistant","uuid":"aD","parentUuid":"uD","timestamp":"2026-02-01T09:21:30.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Implemented."}]}}
