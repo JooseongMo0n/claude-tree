@@ -24,7 +24,7 @@ A session that runs for days drifts through planning, digressions, dead ends and
 ## Requirements
 
 - [Claude Code](https://claude.com/claude-code) CLI, logged in. Haiku is called through `claude -p`, so it uses your existing Claude login (no API key needed) and counts toward your usage.
-- Python 3.9+ (standard library only)
+- Python 3.10+ (standard library only)
 - macOS or Linux
 
 ## Install
@@ -34,7 +34,7 @@ git clone https://github.com/JooseongMo0n/claude-tree.git
 ln -s "$PWD/claude-tree/bin/claude-tree" ~/.local/bin/claude-tree   # any directory on your PATH
 ```
 
-Set `CLAUDE_TREE_PYTHON` if `python3` on your PATH is older than 3.9.
+Set `CLAUDE_TREE_PYTHON` if `python3` on your PATH is older than 3.10.
 
 ## Usage
 

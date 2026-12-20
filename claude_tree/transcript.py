@@ -26,7 +26,7 @@ NOISE_PREFIXES = (
 )
 REMINDER_RE = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 PASTE_RE = re.compile(r"</?pasted_content[^>]*>")
-SLASH_RE = re.compile(r"^/[\w:-]+(\s[^\n]{0,80})?$")  # 명령어 한 줄 입력(/compact 등)
+SLASH_RE = re.compile(r"^/[\w:-]+([ \t][^\n]{0,80})?$")  # 명령어 한 줄 입력(/compact 등)
 FILE_KEYS = ("file_path", "notebook_path")
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 # 긴 turn을 단계로 나누는 기준: 도구를 이만큼 이상 쓴 turn만 나누고,
@@ -148,6 +148,8 @@ def load_session(path: Path) -> Session:
             try:
                 rec = json.loads(line)
             except ValueError:
+                continue
+            if not isinstance(rec, dict):
                 continue
             t = rec.get("type")
             if t == "ai-title":

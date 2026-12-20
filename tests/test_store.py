@@ -159,10 +159,9 @@ class UpdateTest(SandboxTestCase):
         self.assertFalse(PidFile("sess", "lock").path.exists())
         self.assertIsNone(store.load_cache("sess"))
 
-    @unittest.expectedFailure
     def test_session_without_prompts_has_nothing_pending(self):
-        # Known bug: new_prompt_count() returns max(1, ...) whenever the tree is empty, so a session
-        # with no real prompts reports 1 pending prompt and `show` prints "tree를 만들지 못했어요."
+        # A session with no real prompts must not report a pending prompt, or `show` prints
+        # "tree를 만들지 못했어요." on first run.
         self.path.write_text("", encoding="utf-8")
         self.assertEqual(store.new_prompt_count(self.path), 0)
 

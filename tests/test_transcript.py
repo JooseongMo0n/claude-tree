@@ -46,10 +46,8 @@ class IsRealPromptTest(unittest.TestCase):
     def test_long_text_starting_with_slash_is_kept(self):
         self.assertEqual(self.check("/compact " + "x" * 90), "/compact " + "x" * 90)
 
-    @unittest.expectedFailure
     def test_two_line_prompt_starting_with_slash_word_is_kept(self):
-        # Known bug: SLASH_RE is meant for one-line commands, but its `\s` also matches a newline,
-        # so a short two-line prompt such as "/review\nwhy does this fail?" is dropped.
+        # SLASH_RE is meant for one-line commands only; a short two-line prompt is a real prompt.
         self.assertEqual(self.check("/review\nwhy does this fail?"), "/review\nwhy does this fail?")
 
     def test_meta_sidechain_and_compact_summary_are_dropped(self):
@@ -115,9 +113,8 @@ class LoadSessionFixturesTest(unittest.TestCase):
         self.assertEqual(t.tools, {"?": 1})  # tool_use without a name
         self.assertEqual(t.reply, "")
 
-    @unittest.expectedFailure
     def test_valid_json_that_is_not_an_object(self):
-        # Known bug: json.loads() succeeds on `[1, 2]` or `null`, then rec.get() raises AttributeError.
+        # Valid JSON that is not an object (`[1, 2]`, `null`) is skipped like a malformed line.
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "s.jsonl"
             p.write_text('[1, 2]\nnull\n' + fixture("compaction.jsonl").read_text(), encoding="utf-8")

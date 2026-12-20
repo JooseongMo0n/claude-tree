@@ -174,11 +174,14 @@ class MainTest(SandboxTestCase):
             self.assertEqual(cm.exception.code, "취소했어요.")
             show.assert_not_called()
 
-    @unittest.expectedFailure
-    def test_pick_zero_is_rejected(self):
-        # Known bug: `shown[k - 1]` accepts 0 and negative numbers and picks from the end of the list.
-        with mock.patch.object(cli, "show"), self.assertRaises(SystemExit):
-            run_main(["--pick"], stdin=["0"])
+    def test_pick_zero_or_negative_is_rejected(self):
+        # `shown[k - 1]` must not pick from the end of the list for 0 or negative numbers.
+        for answer in (["0"], ["-1"]):
+            with self.subTest(answer=answer), mock.patch.object(cli, "show") as show, \
+                    self.assertRaises(SystemExit) as cm:
+                run_main(["--pick"], stdin=answer)
+            self.assertEqual(cm.exception.code, "취소했어요.")
+            show.assert_not_called()
 
     def test_peek_title(self):
         self.assertEqual(cli._peek_title(self.path), "Demo session")
