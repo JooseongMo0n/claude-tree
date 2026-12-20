@@ -1,0 +1,16 @@
+{"type":"ai-title","sessionId":"basic","aiTitle":"Demo session"}
+{"type":"file-history-snapshot","messageId":"u1","snapshot":{}}
+{"type":"user","uuid":"u1","parentUuid":null,"isSidechain":false,"timestamp":"2026-01-10T09:00:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"Add a README<system-reminder>internal note</system-reminder>"}}
+{"type":"assistant","uuid":"a1","parentUuid":"u1","timestamp":"2026-01-10T09:00:05.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Writing it."},{"type":"tool_use","id":"t1","name":"Write","input":{"file_path":"/work/demo/README.md","content":"# demo"}}]}}
+{"type":"user","uuid":"r1","parentUuid":"a1","timestamp":"2026-01-10T09:00:06.000Z","cwd":"/work/demo","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"ok"}]}}
+{"type":"assistant","uuid":"a2","parentUuid":"r1","timestamp":"2026-01-10T09:00:07.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"tool_use","id":"t2","name":"Read","input":{"file_path":"/work/demo/README.md"}}]}}
+{"type":"assistant","uuid":"a3","parentUuid":"a2","timestamp":"2026-01-10T09:00:09.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Done: README added."}]}}
+this line is not json
+{"type":"user","uuid":"m1","parentUuid":"a3","isMeta":true,"timestamp":"2026-01-10T09:30:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"<local-command-caveat>Caveat</local-command-caveat>"}}
+{"type":"user","uuid":"c1","parentUuid":"m1","timestamp":"2026-01-10T09:30:01.000Z","cwd":"/work/demo","message":{"role":"user","content":"<command-name>/model</command-name>"}}
+{"type":"user","uuid":"s1","parentUuid":"c1","timestamp":"2026-01-10T09:30:02.000Z","cwd":"/work/demo","message":{"role":"user","content":"/compact"}}
+{"type":"user","uuid":"sc1","parentUuid":"a3","isSidechain":true,"timestamp":"2026-01-10T09:40:00.000Z","cwd":"/work/demo","message":{"role":"user","content":"Subagent task prompt"}}
+{"type":"user","uuid":"u2","parentUuid":"s1","timestamp":"2026-01-10T10:00:00.000Z","cwd":"/work/demo","message":{"role":"user","content":[{"type":"text","text":"Now fix the typo"},{"type":"image","source":{"type":"base64","media_type":"image/png","data":""}}]}}
+{"type":"assistant","uuid":"a4","parentUuid":"u2","timestamp":"2026-01-10T10:00:05.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"tool_use","id":"t3","name":"Edit","input":{"file_path":"/elsewhere/notes.txt","old_string":"teh","new_string":"the"}},{"type":"tool_use","id":"t4","name":"Edit","input":{"file_path":"/work/demo/README.md","old_string":"a","new_string":"b"}},{"type":"tool_use","id":"t5","name":"Edit","input":{"file_path":"/work/demo/README.md","old_string":"c","new_string":"d"}}]}}
+{"type":"system","uuid":"sy1","parentUuid":"a4","subtype":"away_summary","timestamp":"2026-01-10T10:00:06.000Z","cwd":"/work/demo","content":"Fixed a typo in the notes."}
+{"type":"assistant","uuid":"a5","parentUuid":"sy1","timestamp":"2026-01-10T10:00:08.000Z","cwd":"/work/demo","message":{"role":"assistant","content":[{"type":"text","text":"Typo fixed."}]}}
